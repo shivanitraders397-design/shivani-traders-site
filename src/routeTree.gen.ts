@@ -15,6 +15,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedShopRouteImport } from './routes/_authenticated/_shop'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminProductsRouteImport } from './routes/_authenticated/admin.products'
+import { Route as AuthenticatedAdminOrdersRouteImport } from './routes/_authenticated/admin.orders'
+import { Route as AuthenticatedAdminDealersRouteImport } from './routes/_authenticated/admin.dealers'
 import { Route as AuthenticatedShopOrdersRouteImport } from './routes/_authenticated/_shop.orders'
 import { Route as AuthenticatedShopHomeRouteImport } from './routes/_authenticated/_shop.home'
 import { Route as AuthenticatedShopCheckoutRouteImport } from './routes/_authenticated/_shop.checkout'
@@ -51,6 +54,24 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminProductsRoute =
+  AuthenticatedAdminProductsRouteImport.update({
+    id: '/products',
+    path: '/products',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminOrdersRoute =
+  AuthenticatedAdminOrdersRouteImport.update({
+    id: '/orders',
+    path: '/orders',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminDealersRoute =
+  AuthenticatedAdminDealersRouteImport.update({
+    id: '/dealers',
+    path: '/dealers',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedShopOrdersRoute = AuthenticatedShopOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
@@ -100,6 +121,9 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof AuthenticatedShopCheckoutRoute
   '/home': typeof AuthenticatedShopHomeRoute
   '/orders': typeof AuthenticatedShopOrdersRoute
+  '/admin/dealers': typeof AuthenticatedAdminDealersRoute
+  '/admin/orders': typeof AuthenticatedAdminOrdersRoute
+  '/admin/products': typeof AuthenticatedAdminProductsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/order/$id': typeof AuthenticatedShopOrderIdRoute
   '/product/$id': typeof AuthenticatedShopProductIdRoute
@@ -112,6 +136,9 @@ export interface FileRoutesByTo {
   '/checkout': typeof AuthenticatedShopCheckoutRoute
   '/home': typeof AuthenticatedShopHomeRoute
   '/orders': typeof AuthenticatedShopOrdersRoute
+  '/admin/dealers': typeof AuthenticatedAdminDealersRoute
+  '/admin/orders': typeof AuthenticatedAdminOrdersRoute
+  '/admin/products': typeof AuthenticatedAdminProductsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/order/$id': typeof AuthenticatedShopOrderIdRoute
   '/product/$id': typeof AuthenticatedShopProductIdRoute
@@ -128,6 +155,9 @@ export interface FileRoutesById {
   '/_authenticated/_shop/checkout': typeof AuthenticatedShopCheckoutRoute
   '/_authenticated/_shop/home': typeof AuthenticatedShopHomeRoute
   '/_authenticated/_shop/orders': typeof AuthenticatedShopOrdersRoute
+  '/_authenticated/admin/dealers': typeof AuthenticatedAdminDealersRoute
+  '/_authenticated/admin/orders': typeof AuthenticatedAdminOrdersRoute
+  '/_authenticated/admin/products': typeof AuthenticatedAdminProductsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/_shop/order/$id': typeof AuthenticatedShopOrderIdRoute
   '/_authenticated/_shop/product/$id': typeof AuthenticatedShopProductIdRoute
@@ -143,6 +173,9 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/home'
     | '/orders'
+    | '/admin/dealers'
+    | '/admin/orders'
+    | '/admin/products'
     | '/admin/'
     | '/order/$id'
     | '/product/$id'
@@ -155,6 +188,9 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/home'
     | '/orders'
+    | '/admin/dealers'
+    | '/admin/orders'
+    | '/admin/products'
     | '/admin'
     | '/order/$id'
     | '/product/$id'
@@ -170,6 +206,9 @@ export interface FileRouteTypes {
     | '/_authenticated/_shop/checkout'
     | '/_authenticated/_shop/home'
     | '/_authenticated/_shop/orders'
+    | '/_authenticated/admin/dealers'
+    | '/_authenticated/admin/orders'
+    | '/_authenticated/admin/products'
     | '/_authenticated/admin/'
     | '/_authenticated/_shop/order/$id'
     | '/_authenticated/_shop/product/$id'
@@ -223,6 +262,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/products': {
+      id: '/_authenticated/admin/products'
+      path: '/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AuthenticatedAdminProductsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/orders': {
+      id: '/_authenticated/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AuthenticatedAdminOrdersRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/dealers': {
+      id: '/_authenticated/admin/dealers'
+      path: '/dealers'
+      fullPath: '/admin/dealers'
+      preLoaderRoute: typeof AuthenticatedAdminDealersRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/_shop/orders': {
@@ -301,10 +361,16 @@ const AuthenticatedShopRouteWithChildren =
   AuthenticatedShopRoute._addFileChildren(AuthenticatedShopRouteChildren)
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminDealersRoute: typeof AuthenticatedAdminDealersRoute
+  AuthenticatedAdminOrdersRoute: typeof AuthenticatedAdminOrdersRoute
+  AuthenticatedAdminProductsRoute: typeof AuthenticatedAdminProductsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminDealersRoute: AuthenticatedAdminDealersRoute,
+  AuthenticatedAdminOrdersRoute: AuthenticatedAdminOrdersRoute,
+  AuthenticatedAdminProductsRoute: AuthenticatedAdminProductsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
