@@ -9,38 +9,194 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedShopRouteImport } from './routes/_authenticated/_shop'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedShopOrdersRouteImport } from './routes/_authenticated/_shop.orders'
+import { Route as AuthenticatedShopHomeRouteImport } from './routes/_authenticated/_shop.home'
+import { Route as AuthenticatedShopCheckoutRouteImport } from './routes/_authenticated/_shop.checkout'
+import { Route as AuthenticatedShopCatalogRouteImport } from './routes/_authenticated/_shop.catalog'
+import { Route as AuthenticatedShopCartRouteImport } from './routes/_authenticated/_shop.cart'
+import { Route as AuthenticatedShopProductIdRouteImport } from './routes/_authenticated/_shop.product.$id'
+import { Route as AuthenticatedShopOrderIdRouteImport } from './routes/_authenticated/_shop.order.$id'
 
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedShopRoute = AuthenticatedShopRouteImport.update({
+  id: '/_shop',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedShopOrdersRoute = AuthenticatedShopOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AuthenticatedShopRoute,
+} as any)
+const AuthenticatedShopHomeRoute = AuthenticatedShopHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AuthenticatedShopRoute,
+} as any)
+const AuthenticatedShopCheckoutRoute =
+  AuthenticatedShopCheckoutRouteImport.update({
+    id: '/checkout',
+    path: '/checkout',
+    getParentRoute: () => AuthenticatedShopRoute,
+  } as any)
+const AuthenticatedShopCatalogRoute =
+  AuthenticatedShopCatalogRouteImport.update({
+    id: '/catalog',
+    path: '/catalog',
+    getParentRoute: () => AuthenticatedShopRoute,
+  } as any)
+const AuthenticatedShopCartRoute = AuthenticatedShopCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => AuthenticatedShopRoute,
+} as any)
+const AuthenticatedShopProductIdRoute =
+  AuthenticatedShopProductIdRouteImport.update({
+    id: '/product/$id',
+    path: '/product/$id',
+    getParentRoute: () => AuthenticatedShopRoute,
+  } as any)
+const AuthenticatedShopOrderIdRoute =
+  AuthenticatedShopOrderIdRouteImport.update({
+    id: '/order/$id',
+    path: '/order/$id',
+    getParentRoute: () => AuthenticatedShopRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/cart': typeof AuthenticatedShopCartRoute
+  '/catalog': typeof AuthenticatedShopCatalogRoute
+  '/checkout': typeof AuthenticatedShopCheckoutRoute
+  '/home': typeof AuthenticatedShopHomeRoute
+  '/orders': typeof AuthenticatedShopOrdersRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/order/$id': typeof AuthenticatedShopOrderIdRoute
+  '/product/$id': typeof AuthenticatedShopProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/cart': typeof AuthenticatedShopCartRoute
+  '/catalog': typeof AuthenticatedShopCatalogRoute
+  '/checkout': typeof AuthenticatedShopCheckoutRoute
+  '/home': typeof AuthenticatedShopHomeRoute
+  '/orders': typeof AuthenticatedShopOrdersRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/order/$id': typeof AuthenticatedShopOrderIdRoute
+  '/product/$id': typeof AuthenticatedShopProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/_shop': typeof AuthenticatedShopRouteWithChildren
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/_shop/cart': typeof AuthenticatedShopCartRoute
+  '/_authenticated/_shop/catalog': typeof AuthenticatedShopCatalogRoute
+  '/_authenticated/_shop/checkout': typeof AuthenticatedShopCheckoutRoute
+  '/_authenticated/_shop/home': typeof AuthenticatedShopHomeRoute
+  '/_authenticated/_shop/orders': typeof AuthenticatedShopOrdersRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/_shop/order/$id': typeof AuthenticatedShopOrderIdRoute
+  '/_authenticated/_shop/product/$id': typeof AuthenticatedShopProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/admin'
+    | '/cart'
+    | '/catalog'
+    | '/checkout'
+    | '/home'
+    | '/orders'
+    | '/admin/'
+    | '/order/$id'
+    | '/product/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/cart'
+    | '/catalog'
+    | '/checkout'
+    | '/home'
+    | '/orders'
+    | '/admin'
+    | '/order/$id'
+    | '/product/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/_shop'
+    | '/_authenticated/admin'
+    | '/_authenticated/_shop/cart'
+    | '/_authenticated/_shop/catalog'
+    | '/_authenticated/_shop/checkout'
+    | '/_authenticated/_shop/home'
+    | '/_authenticated/_shop/orders'
+    | '/_authenticated/admin/'
+    | '/_authenticated/_shop/order/$id'
+    | '/_authenticated/_shop/product/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +204,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_shop': {
+      id: '/_authenticated/_shop'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedShopRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/_shop/orders': {
+      id: '/_authenticated/_shop/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof AuthenticatedShopOrdersRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
+    '/_authenticated/_shop/home': {
+      id: '/_authenticated/_shop/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedShopHomeRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
+    '/_authenticated/_shop/checkout': {
+      id: '/_authenticated/_shop/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof AuthenticatedShopCheckoutRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
+    '/_authenticated/_shop/catalog': {
+      id: '/_authenticated/_shop/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof AuthenticatedShopCatalogRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
+    '/_authenticated/_shop/cart': {
+      id: '/_authenticated/_shop/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof AuthenticatedShopCartRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
+    '/_authenticated/_shop/product/$id': {
+      id: '/_authenticated/_shop/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof AuthenticatedShopProductIdRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
+    '/_authenticated/_shop/order/$id': {
+      id: '/_authenticated/_shop/order/$id'
+      path: '/order/$id'
+      fullPath: '/order/$id'
+      preLoaderRoute: typeof AuthenticatedShopOrderIdRouteImport
+      parentRoute: typeof AuthenticatedShopRoute
+    }
   }
 }
 
+interface AuthenticatedShopRouteChildren {
+  AuthenticatedShopCartRoute: typeof AuthenticatedShopCartRoute
+  AuthenticatedShopCatalogRoute: typeof AuthenticatedShopCatalogRoute
+  AuthenticatedShopCheckoutRoute: typeof AuthenticatedShopCheckoutRoute
+  AuthenticatedShopHomeRoute: typeof AuthenticatedShopHomeRoute
+  AuthenticatedShopOrdersRoute: typeof AuthenticatedShopOrdersRoute
+  AuthenticatedShopOrderIdRoute: typeof AuthenticatedShopOrderIdRoute
+  AuthenticatedShopProductIdRoute: typeof AuthenticatedShopProductIdRoute
+}
+
+const AuthenticatedShopRouteChildren: AuthenticatedShopRouteChildren = {
+  AuthenticatedShopCartRoute: AuthenticatedShopCartRoute,
+  AuthenticatedShopCatalogRoute: AuthenticatedShopCatalogRoute,
+  AuthenticatedShopCheckoutRoute: AuthenticatedShopCheckoutRoute,
+  AuthenticatedShopHomeRoute: AuthenticatedShopHomeRoute,
+  AuthenticatedShopOrdersRoute: AuthenticatedShopOrdersRoute,
+  AuthenticatedShopOrderIdRoute: AuthenticatedShopOrderIdRoute,
+  AuthenticatedShopProductIdRoute: AuthenticatedShopProductIdRoute,
+}
+
+const AuthenticatedShopRouteWithChildren =
+  AuthenticatedShopRoute._addFileChildren(AuthenticatedShopRouteChildren)
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedShopRoute: typeof AuthenticatedShopRouteWithChildren
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedShopRoute: AuthenticatedShopRouteWithChildren,
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
