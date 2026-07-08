@@ -91,10 +91,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Private B2B ordering platform for approved Veloura footwear dealers.",
+          "Private B2B ordering platform for approved Veloura footwear dealers. Browse the collection, order by packet, and track deliveries.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Veloura — Ladies Footwear Wholesale Dealer Portal" },
+      { name: "twitter:description", content: "Private B2B ordering platform for approved Veloura footwear dealers. Browse the collection, order by packet, and track deliveries." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2960c10c-81fb-4ef3-97be-08472abdc360/id-preview-94439feb--e9c059c4-de0c-4ea6-82e3-8c41fb27e09e.lovable.app-1783514174005.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2960c10c-81fb-4ef3-97be-08472abdc360/id-preview-94439feb--e9c059c4-de0c-4ea6-82e3-8c41fb27e09e.lovable.app-1783514174005.png" },
     ],
     links: [
       {
