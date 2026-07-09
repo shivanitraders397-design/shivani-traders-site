@@ -131,7 +131,7 @@ function AdminLayout() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="font-display text-2xl tracking-widest text-muted-foreground animate-pulse">
-          Veloura
+          Shivani Traders
         </p>
       </div>
     );
@@ -158,7 +158,7 @@ function AdminLayout() {
       {/* Sidebar (desktop) */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-sidebar md:flex">
         <div className="p-6">
-          <p className="font-display text-2xl">Veloura</p>
+          <p className="font-display text-2xl">Shivani Traders</p>
           <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">Admin</p>
         </div>
         <nav className="flex-1 space-y-1 px-3">
@@ -198,7 +198,7 @@ function AdminLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur">
-          <p className="font-display text-xl md:hidden">Veloura Admin</p>
+          <p className="font-display text-xl md:hidden">Shivani Traders Admin</p>
           <div className="hidden md:block" />
           <NotificationsBell />
         </header>
