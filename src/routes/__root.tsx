@@ -81,23 +81,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Veloura — Ladies Footwear Wholesale Dealer Portal" },
+      { title: "Shivani Traders — Ladies Footwear Wholesale" },
       {
         name: "description",
         content:
-          "Private B2B ordering platform for approved Veloura footwear dealers. Browse the collection, order by packet, and track deliveries.",
+          "Shop the Shivani Traders ladies footwear collection. Approved dealers order by packet — from jutti to stiletto.",
       },
-      { name: "author", content: "Veloura" },
-      { property: "og:title", content: "Veloura — Ladies Footwear Wholesale Dealer Portal" },
+      { name: "author", content: "Shivani Traders" },
+      { property: "og:title", content: "Shivani Traders — Ladies Footwear Wholesale" },
       {
         property: "og:description",
         content:
-          "Private B2B ordering platform for approved Veloura footwear dealers. Browse the collection, order by packet, and track deliveries.",
+          "Shop the Shivani Traders ladies footwear collection. Approved dealers order by packet — from jutti to stiletto.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Veloura — Ladies Footwear Wholesale Dealer Portal" },
-      { name: "twitter:description", content: "Private B2B ordering platform for approved Veloura footwear dealers. Browse the collection, order by packet, and track deliveries." },
+      { name: "twitter:title", content: "Shivani Traders — Ladies Footwear Wholesale" },
+      { name: "twitter:description", content: "Shop the Shivani Traders ladies footwear collection. Approved dealers order by packet — from jutti to stiletto." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2960c10c-81fb-4ef3-97be-08472abdc360/id-preview-94439feb--e9c059c4-de0c-4ea6-82e3-8c41fb27e09e.lovable.app-1783514174005.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/2960c10c-81fb-4ef3-97be-08472abdc360/id-preview-94439feb--e9c059c4-de0c-4ea6-82e3-8c41fb27e09e.lovable.app-1783514174005.png" },
     ],
