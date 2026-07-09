@@ -12,7 +12,7 @@ const searchSchema = z.object({
   category: z.string().optional(),
 });
 
-export const Route = createFileRoute("/_authenticated/_shop/catalog")({
+export const Route = createFileRoute("/catalog")({
   validateSearch: searchSchema,
   component: CatalogPage,
 });

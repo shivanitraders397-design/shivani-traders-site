@@ -12,7 +12,7 @@ import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { fetchProduct, fetchProducts, primaryImage } from "@/lib/catalog";
 
-export const Route = createFileRoute("/_authenticated/_shop/product/$id")({
+export const Route = createFileRoute("/product/$id")({
   component: ProductPage,
 });
 

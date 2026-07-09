@@ -8,7 +8,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { fetchCategories, fetchProducts } from "@/lib/catalog";
 import heroImage from "@/assets/hero.jpg";
 
-export const Route = createFileRoute("/_authenticated/_shop/home")({
+export const Route = createFileRoute("/home")({
   component: HomePage,
 });
 
