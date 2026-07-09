@@ -1,8 +1,7 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { Clock, ShieldX } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DealerHeader } from "@/components/DealerHeader";
-import { CartProvider } from "@/lib/cart";
+import { SiteHeader } from "@/components/SiteHeader";
 import { useAccount, useSignOut } from "@/lib/use-account";
 
 export const Route = createFileRoute("/_authenticated/_shop")({
@@ -42,7 +41,7 @@ function ShopLayout() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <p className="font-display text-2xl tracking-widest text-muted-foreground animate-pulse">
-          Veloura
+          Shivani Traders
         </p>
       </div>
     );
@@ -55,7 +54,7 @@ function ShopLayout() {
       <StatusScreen
         icon={<Clock className="h-6 w-6" />}
         title="Awaiting Approval"
-        body="Your dealer account has been created and is pending review. You will be able to browse the catalog and place orders once an administrator approves your account."
+        body="Your dealer account has been created and is pending review. You will be able to place orders once an administrator approves your account."
       />
     );
   }
@@ -71,18 +70,16 @@ function ShopLayout() {
   }
 
   return (
-    <CartProvider>
-      <div className="flex min-h-screen flex-col">
-        <DealerHeader />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <footer className="border-t border-border py-8">
-          <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">
-            Veloura · Wholesale Dealer Portal
-          </p>
-        </footer>
-      </div>
-    </CartProvider>
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1">
+        <Outlet />
+      </main>
+      <footer className="border-t border-border py-8">
+        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">
+          Shivani Traders · Ladies Footwear Wholesale
+        </p>
+      </footer>
+    </div>
   );
 }
