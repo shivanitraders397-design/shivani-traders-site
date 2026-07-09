@@ -5,6 +5,7 @@ import { useState } from "react";
 import { z } from "zod";
 import { Input } from "@/components/ui/input";
 import { ProductCard } from "@/components/ProductCard";
+import { SiteHeader } from "@/components/SiteHeader";
 import { fetchCategories, fetchProducts, matchesQuery } from "@/lib/catalog";
 
 const searchSchema = z.object({
@@ -44,7 +45,9 @@ function CatalogPage() {
     });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1 mx-auto w-full max-w-7xl px-4 py-8 sm:px-6">
       <h1 className="font-display text-4xl">Catalog</h1>
 
       <form
@@ -113,6 +116,7 @@ function CatalogPage() {
           ))}
         </div>
       )}
+      </main>
     </div>
   );
 }
