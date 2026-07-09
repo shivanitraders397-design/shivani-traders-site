@@ -213,6 +213,11 @@ function AuthPage() {
             Continue with Google
           </Button>
         </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          <a href="/" className="hover:text-foreground">← Back to website</a>
+          <span className="mx-2">·</span>
+          <a href="/admin-login" className="hover:text-foreground">Admin Login</a>
+        </p>
       </div>
     </div>
   );
