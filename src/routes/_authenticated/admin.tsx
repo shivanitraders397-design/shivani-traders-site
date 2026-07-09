@@ -143,10 +143,10 @@ function AdminLayout() {
         <div className="text-center">
           <h1 className="font-display text-3xl">Admin access only</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your account does not have administrator permissions.
+            Please sign in through the Admin Portal.
           </p>
-          <Button asChild variant="outline" className="mt-6">
-            <Link to="/home">Back to Store</Link>
+          <Button asChild className="mt-6">
+            <Link to="/admin-login">Go to Admin Login</Link>
           </Button>
         </div>
       </div>
