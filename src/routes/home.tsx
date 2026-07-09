@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ProductCard } from "@/components/ProductCard";
+import { SiteHeader } from "@/components/SiteHeader";
 import { fetchCategories, fetchProducts } from "@/lib/catalog";
 import heroImage from "@/assets/hero.jpg";
 
@@ -42,8 +43,9 @@ function HomePage() {
   const featured = products.filter((p) => p.is_featured).slice(0, 4);
 
   return (
-    <div>
-      {/* Hero */}
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1">
       <section className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
           <div className="animate-fade-up">
@@ -51,11 +53,11 @@ function HomePage() {
               Autumn / Winter Collection
             </p>
             <h1 className="mt-4 font-display text-4xl leading-[1.05] text-balance md:text-5xl">
-              Stock the styles your customers will love.
+              Ladies footwear, crafted for your storefront.
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Order by packet, straight from the atelier. Fresh arrivals every
-              week for approved Veloura partners.
+              Browse the Shivani Traders collection freely — from jutti to
+              stiletto. Approved dealers can order by the packet in a few clicks.
             </p>
             <form
               className="mt-6 flex max-w-md gap-2"
@@ -87,7 +89,7 @@ function HomePage() {
           <div className="overflow-hidden rounded-lg shadow-[var(--shadow-elegant)] animate-fade-in">
             <img
               src={heroImage}
-              alt="Veloura new season collection"
+              alt="Shivani Traders new season collection"
               width={1600}
               height={800}
               className="h-full w-full object-cover"
@@ -96,7 +98,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* Categories */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <SectionHeading title="Shop by Category" />
         <div className="flex flex-wrap gap-2">
@@ -147,6 +148,12 @@ function HomePage() {
           </div>
         </section>
       )}
+      </main>
+      <footer className="border-t border-border py-8">
+        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">
+          Shivani Traders · Ladies Footwear Wholesale
+        </p>
+      </footer>
     </div>
   );
 }
