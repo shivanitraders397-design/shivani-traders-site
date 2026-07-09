@@ -1,14 +1,16 @@
 import { useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronLeft, ShoppingBag, ZoomIn } from "lucide-react";
+import { ChevronLeft, LogIn, ShoppingBag, ZoomIn } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ProductCard } from "@/components/ProductCard";
 import { QtyStepper } from "@/components/QtyStepper";
+import { SiteHeader } from "@/components/SiteHeader";
 import { StorageImage } from "@/components/StorageImage";
 import { useCart } from "@/lib/cart";
+import { useAccount } from "@/lib/use-account";
 import { formatPrice } from "@/lib/format";
 import { fetchProduct, fetchProducts, primaryImage } from "@/lib/catalog";
 
@@ -21,6 +23,9 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [activeIdx, setActiveIdx] = useState(0);
   const { addItem } = useCart();
+  const { data: account } = useAccount();
+  const navigate = useNavigate();
+  const canOrder = !!account && (account.isAdmin || account.profile?.status === "approved");
 
   const { data: product, isLoading } = useQuery({
     queryKey: ["product", id],
@@ -31,28 +36,39 @@ function ProductPage() {
     queryFn: fetchProducts,
   });
 
+  const Shell = ({ children }: { children: React.ReactNode }) => (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1">{children}</main>
+    </div>
+  );
+
   if (isLoading) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-2">
-          <div className="aspect-square animate-pulse rounded-lg bg-muted" />
-          <div className="space-y-4">
-            <div className="h-8 w-2/3 animate-pulse rounded bg-muted" />
-            <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
+      <Shell>
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+          <div className="grid gap-10 md:grid-cols-2">
+            <div className="aspect-square animate-pulse rounded-lg bg-muted" />
+            <div className="space-y-4">
+              <div className="h-8 w-2/3 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
+            </div>
           </div>
         </div>
-      </div>
+      </Shell>
     );
   }
 
   if (!product) {
     return (
-      <div className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6">
-        <h1 className="font-display text-3xl">Product not found</h1>
-        <Button asChild variant="outline" className="mt-6">
-          <Link to="/catalog">Back to Catalog</Link>
-        </Button>
-      </div>
+      <Shell>
+        <div className="mx-auto max-w-7xl px-4 py-24 text-center sm:px-6">
+          <h1 className="font-display text-3xl">Product not found</h1>
+          <Button asChild variant="outline" className="mt-6">
+            <Link to="/catalog">Back to Catalog</Link>
+          </Button>
+        </div>
+      </Shell>
     );
   }
 
@@ -65,8 +81,35 @@ function ProductPage() {
     .slice(0, 4);
   const outOfStock = product.stock <= 0;
 
+  const handleAdd = () => {
+    if (!account) {
+      toast.info("Please sign in to place an order");
+      navigate({ to: "/auth" });
+      return;
+    }
+    if (!canOrder) {
+      toast.error("Your dealer account is not approved yet");
+      return;
+    }
+    addItem(
+      {
+        productId: product.id,
+        code: product.code,
+        name: product.name,
+        imageUrl: primaryImage(product),
+        color: product.color,
+        packetSize: product.packet_size,
+        price: Number(product.price),
+        stock: product.stock,
+      },
+      qty,
+    );
+    toast.success(`${product.name} added to cart`);
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <Shell>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <Link
         to="/catalog"
         className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground"
@@ -75,7 +118,6 @@ function ProductPage() {
       </Link>
 
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        {/* Gallery */}
         <div>
           <Dialog>
             <DialogTrigger asChild>
@@ -127,7 +169,6 @@ function ProductPage() {
           )}
         </div>
 
-        {/* Details */}
         <div className="animate-fade-up">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs uppercase tracking-widest text-muted-foreground">
@@ -177,37 +218,42 @@ function ProductPage() {
             </p>
           )}
 
-          <div className="mt-8 flex items-center gap-3">
-            <QtyStepper value={qty} onChange={setQty} max={product.stock} />
-            <Button
-              size="lg"
-              className="flex-1"
-              disabled={outOfStock}
-              onClick={() => {
-                addItem(
-                  {
-                    productId: product.id,
-                    code: product.code,
-                    name: product.name,
-                    imageUrl: primaryImage(product),
-                    color: product.color,
-                    packetSize: product.packet_size,
-                    price: Number(product.price),
-                    stock: product.stock,
-                  },
-                  qty,
-                );
-                toast.success(`${product.name} added to cart`);
-              }}
-            >
-              <ShoppingBag className="mr-2 h-4 w-4" />
-              Add {qty} {qty === 1 ? "Packet" : "Packets"} to Cart
-            </Button>
-          </div>
-          <p className="mt-3 text-xs text-muted-foreground">
-            = {qty * product.packet_size} pairs ·{" "}
-            {formatPrice(qty * Number(product.price))}
-          </p>
+          {!account ? (
+            <div className="mt-8 rounded-lg border border-dashed border-border p-5 text-center">
+              <p className="text-sm text-muted-foreground">
+                Dealer sign-in required to place an order.
+              </p>
+              <div className="mt-3 flex justify-center gap-2">
+                <Button asChild>
+                  <Link to="/auth">
+                    <LogIn className="mr-2 h-4 w-4" /> Dealer Login
+                  </Link>
+                </Button>
+                <Button asChild variant="outline">
+                  <Link to="/auth" search={{ mode: "register" }}>Sign Up</Link>
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="mt-8 flex items-center gap-3">
+                <QtyStepper value={qty} onChange={setQty} max={product.stock} />
+                <Button
+                  size="lg"
+                  className="flex-1"
+                  disabled={outOfStock}
+                  onClick={handleAdd}
+                >
+                  <ShoppingBag className="mr-2 h-4 w-4" />
+                  Add {qty} {qty === 1 ? "Packet" : "Packets"} to Cart
+                </Button>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">
+                = {qty * product.packet_size} pairs ·{" "}
+                {formatPrice(qty * Number(product.price))}
+              </p>
+            </>
+          )}
         </div>
       </div>
 
@@ -221,6 +267,7 @@ function ProductPage() {
           </div>
         </section>
       )}
-    </div>
+      </div>
+    </Shell>
   );
 }
