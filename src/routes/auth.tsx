@@ -122,7 +122,7 @@ function AuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md animate-fade-up">
         <div className="text-center">
-          <p className="font-display text-4xl tracking-wide">Veloura</p>
+          <p className="font-display text-4xl tracking-wide">Shivani Traders</p>
           <p className="mt-2 text-xs uppercase tracking-[0.3em] text-muted-foreground">
             Dealer Portal
           </p>
