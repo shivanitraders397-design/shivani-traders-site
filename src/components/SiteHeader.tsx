@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard,
+  LogIn,
   LogOut,
   Menu,
   Package,
   Search,
+  ShieldCheck,
   ShoppingBag,
   User,
+  UserPlus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,15 +31,24 @@ const publicLinks = [
   { to: "/catalog", label: "Catalog" },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   const { totalPackets } = useCart();
   const { data: account } = useAccount();
   const signOut = useSignOut();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const signedIn = !!account;
+
+  useEffect(() => {
+    if (!transparent) return;
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [transparent]);
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,8 +56,16 @@ export function SiteHeader() {
     setMobileOpen(false);
   };
 
+  const solid = !transparent || scrolled;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        solid
+          ? "border-b border-border/60 bg-background/85 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.02)]"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6">
         <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
           <SheetTrigger asChild>
@@ -53,7 +73,7 @@ export function SiteHeader() {
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-72 p-6">
+          <SheetContent side="left" className="w-80 p-6">
             <p className="font-display text-xl leading-tight">SHIVANI</p>
             <p className="font-display text-xs tracking-[0.35em] text-muted-foreground">TRADERS</p>
             <form onSubmit={submitSearch} className="mt-6">
@@ -97,12 +117,16 @@ export function SiteHeader() {
                 </Link>
               )}
               {!signedIn && (
-                <div className="mt-4 flex flex-col gap-2">
+                <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
                   <Button asChild size="sm" onClick={() => setMobileOpen(false)}>
-                    <Link to="/auth">Dealer Login</Link>
+                    <Link to="/auth">
+                      <LogIn className="mr-2 h-4 w-4" /> Dealer Login
+                    </Link>
                   </Button>
                   <Button asChild size="sm" variant="outline" onClick={() => setMobileOpen(false)}>
-                    <Link to="/auth" search={{ mode: "register" }}>Dealer Sign Up</Link>
+                    <Link to="/auth" search={{ mode: "register" }}>
+                      <UserPlus className="mr-2 h-4 w-4" /> Dealer Sign Up
+                    </Link>
                   </Button>
                   <Button
                     asChild
@@ -110,7 +134,9 @@ export function SiteHeader() {
                     variant="ghost"
                     onClick={() => setMobileOpen(false)}
                   >
-                    <Link to="/admin-login">Admin Login</Link>
+                    <Link to="/admin-login">
+                      <ShieldCheck className="mr-2 h-4 w-4" /> Admin Login
+                    </Link>
                   </Button>
                 </div>
               )}
@@ -211,12 +237,17 @@ export function SiteHeader() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-1">
               <Button asChild variant="ghost" size="sm">
                 <Link to="/auth">Dealer Login</Link>
               </Button>
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="bg-foreground text-background hover:bg-foreground/90">
                 <Link to="/auth" search={{ mode: "register" }}>Sign Up</Link>
+              </Button>
+              <Button asChild variant="ghost" size="icon" aria-label="Admin Login">
+                <Link to="/admin-login">
+                  <ShieldCheck className="h-4 w-4" />
+                </Link>
               </Button>
             </div>
           )}
