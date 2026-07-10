@@ -36,31 +36,37 @@ function Landing() {
                 complete collection freely — approved dealers can order by
                 packet in a few clicks.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button asChild size="lg" className="w-full sm:w-auto">
                   <Link to="/home">
                     <ShoppingBag className="mr-2 h-4 w-4" /> Browse Products
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
+                <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
                   <Link to="/catalog">
                     Explore Catalog <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
               </div>
-              <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted-foreground">
-                <Link to="/auth" className="inline-flex items-center hover:text-foreground">
-                  <LogIn className="mr-1 h-3.5 w-3.5" /> Dealer Login
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border/60 pt-6">
+                <Link
+                  to="/auth"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <LogIn className="h-3.5 w-3.5" /> Dealer Login
                 </Link>
                 <Link
                   to="/auth"
                   search={{ mode: "register" }}
-                  className="inline-flex items-center hover:text-foreground"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  <UserPlus className="mr-1 h-3.5 w-3.5" /> Apply for Dealership
+                  <UserPlus className="h-3.5 w-3.5" /> Apply for Dealership
                 </Link>
-                <Link to="/admin-login" className="inline-flex items-center hover:text-foreground">
-                  <ShieldCheck className="mr-1 h-3.5 w-3.5" /> Admin Login
+                <Link
+                  to="/admin-login"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5" /> Admin
                 </Link>
               </div>
             </div>
