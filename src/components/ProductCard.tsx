@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-[var(--shadow-card)]">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
       <Link
         to="/product/$id"
         params={{ id: product.id }}
@@ -58,7 +58,7 @@ export function ProductCard({ product }: { product: Product }) {
           loading="lazy"
           width={512}
           height={512}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute left-2 top-2 flex flex-col gap-1">
           {product.is_new_arrival && (
@@ -91,43 +91,53 @@ export function ProductCard({ product }: { product: Product }) {
           {product.name}
         </Link>
         <p className="text-xs text-muted-foreground">
-          {product.color} · Packet of {product.packet_size} ·{" "}
-          {outOfStock ? (
-            <span className="text-destructive">Out of stock</span>
-          ) : (
-            <span>{product.stock} packets available</span>
+          {product.color} · Packet of {product.packet_size}
+          {account && (
+            <>
+              {" · "}
+              {outOfStock ? (
+                <span className="text-destructive">Out of stock</span>
+              ) : (
+                <span>{product.stock} in stock</span>
+              )}
+            </>
           )}
-        </p>
-        <p className="mt-1 text-base font-medium">
-          {formatPrice(Number(product.price))}
-          <span className="text-xs font-normal text-muted-foreground">
-            {" "}
-            / packet
-          </span>
         </p>
 
         {!account ? (
-          <Button asChild size="sm" variant="outline" className="mt-3">
-            <Link to="/auth">
-              <LogIn className="mr-1.5 h-3.5 w-3.5" />
-              Sign in to Order
-            </Link>
-          </Button>
-        ) : (
-          <div className="mt-3 flex items-center gap-2">
-            <QtyStepper value={qty} onChange={setQty} max={product.stock} size="sm" />
-            <Button
-              size="sm"
-              className="flex-1"
-              disabled={outOfStock}
-              onClick={handleAdd}
-            >
-              <ShoppingBag className="mr-1.5 h-3.5 w-3.5" />
-              Add to Cart
+          <>
+            <p className="mt-2 text-[11px] uppercase tracking-widest text-muted-foreground">
+              Wholesale price hidden
+            </p>
+            <Button asChild size="sm" variant="outline" className="mt-2">
+              <Link to="/auth">
+                <LogIn className="mr-1.5 h-3.5 w-3.5" />
+                Login to View Price
+              </Link>
             </Button>
-          </div>
+          </>
+        ) : (
+          <>
+            <p className="mt-1 text-base font-medium">
+              {formatPrice(Number(product.price))}
+              <span className="text-xs font-normal text-muted-foreground"> / packet</span>
+            </p>
+            <div className="mt-3 flex items-center gap-2">
+              <QtyStepper value={qty} onChange={setQty} max={product.stock} size="sm" />
+              <Button
+                size="sm"
+                className="flex-1"
+                disabled={outOfStock}
+                onClick={handleAdd}
+              >
+                <ShoppingBag className="mr-1.5 h-3.5 w-3.5" />
+                Add
+              </Button>
+            </div>
+          </>
         )}
       </div>
     </div>
   );
 }
+
