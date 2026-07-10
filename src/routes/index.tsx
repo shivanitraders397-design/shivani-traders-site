@@ -83,6 +83,27 @@ function Landing() {
           </div>
         </section>
 
+        {/* Trust bar */}
+        <section className="border-y border-border bg-muted/30">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
+            {[
+              { icon: Sparkles, title: "Premium Quality", desc: "Curated ladies footwear from trusted manufacturers." },
+              { icon: Package, title: "Wholesale Pricing", desc: "Packet-based dealer rates with transparent MOQ." },
+              { icon: Truck, title: "Pan-India Dispatch", desc: "Reliable dispatch and order tracking for dealers." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="flex items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-sm">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold">{title}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {categories.length > 0 && (
           <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
             <div className="mb-6 flex items-end justify-between">
@@ -127,11 +148,44 @@ function Landing() {
             </div>
           </section>
         )}
+
+        {/* Dealer CTA */}
+        <section className="mx-auto mt-6 max-w-7xl px-4 pb-16 sm:px-6">
+          <div className="rounded-2xl border border-border bg-card p-8 text-center shadow-[var(--shadow-card)] sm:p-12">
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">
+              For Retailers
+            </p>
+            <h3 className="mt-3 font-display text-3xl sm:text-4xl">Become an Approved Dealer</h3>
+            <p className="mx-auto mt-3 max-w-lg text-sm text-muted-foreground">
+              Register your business to unlock wholesale pricing, real-time stock and one-click packet ordering.
+            </p>
+            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button asChild size="lg">
+                <Link to="/auth" search={{ mode: "register" }}>
+                  <UserPlus className="mr-2 h-4 w-4" /> Apply for Dealership
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/auth">
+                  <LogIn className="mr-2 h-4 w-4" /> Dealer Login
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="border-t border-border py-8">
-        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">
-          Shivani Traders · Ladies Footwear Wholesale
-        </p>
+      <footer className="border-t border-border bg-muted/20 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-center sm:flex-row sm:px-6 sm:text-left">
+          <div>
+            <p className="font-display text-lg tracking-wide">SHIVANI TRADERS</p>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground">
+              Ladies Footwear Wholesale
+            </p>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} Shivani Traders. All rights reserved.
+          </p>
+        </div>
       </footer>
     </div>
   );
