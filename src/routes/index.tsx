@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, LogIn, ShieldCheck, ShoppingBag, UserPlus } from "lucide-react";
+import { ArrowRight, LogIn, Package, ShieldCheck, ShoppingBag, Sparkles, Truck, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteHeader } from "@/components/SiteHeader";
