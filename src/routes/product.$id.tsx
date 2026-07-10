@@ -190,10 +190,21 @@ function ProductPage() {
             {product.categories?.name} · {product.color}
           </p>
 
-          <p className="mt-6 text-3xl font-medium">
-            {formatPrice(Number(product.price))}
-            <span className="text-sm font-normal text-muted-foreground"> / packet</span>
-          </p>
+          {account ? (
+            <p className="mt-6 text-3xl font-medium">
+              {formatPrice(Number(product.price))}
+              <span className="text-sm font-normal text-muted-foreground"> / packet</span>
+            </p>
+          ) : (
+            <div className="mt-6 rounded-xl border border-dashed border-gold/50 bg-gold-muted/40 px-4 py-3">
+              <p className="text-xs uppercase tracking-widest text-muted-foreground">
+                Wholesale Price
+              </p>
+              <p className="mt-1 text-base font-medium">
+                Login as Dealer to View Wholesale Price
+              </p>
+            </div>
+          )}
 
           <dl className="mt-6 grid grid-cols-2 gap-4 rounded-lg border border-border p-4 text-sm">
             <div>
