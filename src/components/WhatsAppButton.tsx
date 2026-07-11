@@ -1,6 +1,6 @@
 import { MessageCircle } from "lucide-react";
 
-const WHATSAPP_NUMBER = "919999999999";
+const WHATSAPP_NUMBER = "917006453464";
 const WHATSAPP_MSG = encodeURIComponent(
   "Hello Shivani Traders, I'd like to know more about your wholesale collection.",
 );

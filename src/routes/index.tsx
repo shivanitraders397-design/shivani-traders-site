@@ -93,7 +93,7 @@ function Landing() {
             <div className="max-w-2xl animate-fade-up">
               <p className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-white/60 px-4 py-1.5 text-[10px] font-medium uppercase tracking-[0.35em] text-foreground/80 backdrop-blur-md">
                 <Sparkles className="h-3 w-3 text-gold" />
-                Wholesale · Since 2005
+                Wholesale · Since 2010
               </p>
               <h1 className="mt-6 font-display text-5xl leading-[1.02] text-foreground text-balance sm:text-6xl md:text-7xl lg:text-[5.5rem]">
                 Premium Ladies
@@ -257,10 +257,10 @@ function Landing() {
             />
             <div className="mt-14 grid grid-cols-2 gap-6 md:grid-cols-5 md:gap-8">
               {[
-                { icon: Sparkles, title: "Premium Quality", desc: "Rigorously QC'd across every batch." },
+                { icon: Sparkles, title: "Premium Quality", desc: "Premium quality products with guaranteed standards." },
                 { icon: ShoppingBag, title: "Wholesale Prices", desc: "Transparent packet pricing, real margins." },
                 { icon: Truck, title: "Fast Delivery", desc: "Pan-India dispatch within 48 hours." },
-                { icon: ShieldCheck, title: "Trusted Supplier", desc: "Serving 1200+ retailers nationwide." },
+                { icon: ShieldCheck, title: "Trusted Supplier", desc: "Serving retailers nationwide." },
                 { icon: Layers, title: "Latest Collection", desc: "New drops every month, on-trend." },
               ].map(({ icon: Icon, title, desc }) => (
                 <div
@@ -365,12 +365,12 @@ function Landing() {
             </div>
             <div className="grid grid-cols-3 gap-4 text-center">
               {[
-                { k: "20+", v: "Years of Trust" },
-                { k: "1200+", v: "Active Dealers" },
-                { k: "500+", v: "SKUs in Stock" },
-                { k: "48h", v: "Dispatch Time" },
-                { k: "28", v: "States Served" },
-                { k: "100%", v: "Genuine Product" },
+                { k: "15+", v: "Years of Trust" },
+                { k: "200+", v: "Active Dealers" },
+                { k: "50+", v: "SKUs in Stock" },
+                { k: "Fast", v: "Dispatch Time" },
+                { k: "North", v: "States Served" },
+                { k: "100%", v: "Guaranteed Product" },
               ].map((s) => (
                 <div
                   key={s.v}
@@ -502,7 +502,7 @@ function SiteFooter() {
             TRADERS
           </p>
           <p className="mt-4 max-w-xs text-xs leading-relaxed text-muted-foreground">
-            Premium ladies footwear wholesale for retailers across India since 2005.
+            Premium ladies footwear wholesale for retailers across India since 2010.
           </p>
         </div>
 
@@ -513,14 +513,14 @@ function SiteFooter() {
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex items-start gap-2 text-foreground/80">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <a href="tel:+919999999999" className="hover:text-foreground">
-                +91 99999 99999
+              <a href="tel:+917006453464" className="hover:text-foreground">
+                +91 7006453464
               </a>
             </li>
             <li className="flex items-start gap-2 text-foreground/80">
               <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
               <a
-                href="https://wa.me/919999999999"
+                href="https://wa.me/917006453464"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-foreground"
@@ -534,12 +534,12 @@ function SiteFooter() {
                 href="mailto:shivanitraders1234@gmail.com"
                 className="hover:text-foreground"
               >
-                shivanitraders1234@gmail.com
+                shivanitraders397@gmail.com
               </a>
             </li>
             <li className="flex items-start gap-2 text-foreground/80">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <span>Wholesale Market, India</span>
+              <span>paherian mohalla, jammu</span>
             </li>
           </ul>
         </div>

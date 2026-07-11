@@ -104,38 +104,25 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </p>
 
-        {!account ? (
-          <>
-            <p className="mt-2 text-[11px] uppercase tracking-widest text-muted-foreground">
-              Wholesale price hidden
-            </p>
-            <Button asChild size="sm" variant="outline" className="mt-2">
-              <Link to="/auth">
-                <LogIn className="mr-1.5 h-3.5 w-3.5" />
-                Login to View Price
-              </Link>
-            </Button>
-          </>
-        ) : (
-          <>
-            <p className="mt-1 text-base font-medium">
-              {formatPrice(Number(product.price))}
-              <span className="text-xs font-normal text-muted-foreground"> / packet</span>
-            </p>
-            <div className="mt-3 flex items-center gap-2">
-              <QtyStepper value={qty} onChange={setQty} max={product.stock} size="sm" />
-              <Button
-                size="sm"
-                className="flex-1"
-                disabled={outOfStock}
-                onClick={handleAdd}
-              >
-                <ShoppingBag className="mr-1.5 h-3.5 w-3.5" />
-                Add
-              </Button>
-            </div>
-          </>
-        )}
+       <>
+  <p className="mt-1 text-base font-medium">
+    {formatPrice(Number(product.price))}
+    <span className="text-xs font-normal text-muted-foreground"> / packet</span>
+  </p>
+
+  <div className="mt-3 flex items-center gap-2">
+    <QtyStepper value={qty} onChange={setQty} max={product.stock} size="sm" />
+    <Button
+      size="sm"
+      className="flex-1"
+      disabled={outOfStock}
+      onClick={handleAdd}
+    >
+      <ShoppingBag className="mr-1.5 h-3.5 w-3.5" />
+      Add
+    </Button>
+  </div>
+</>
       </div>
     </div>
   );
